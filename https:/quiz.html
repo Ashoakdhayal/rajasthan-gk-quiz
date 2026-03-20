@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rajasthan GK Quiz App</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --p:#E85D04;--pl:#FFF0E6;--pk:#C44A00;
+  --a:#F48C06;--al:#FFF8EC;
+  --g:#1A7A3E;--gl:#E8F5EE;
+  --r:#C0392B;--rl:#FEF0EE;
+  --b:#1B5FA8;--bl:#EBF3FB;
+  --go:#C9860A;--gol:#FFFBEC;
+  --t:#1C1C1E;--t2:#48484A;--t3:#8A8A8E;
+  --bd:#E5E5EA;--bg:#F5F5F7;--cd:#FFF;
+  --rr:14px;--rs:8px;
+  --s1:0 1px 4px rgba(0,0,0,.08);
+  --s2:0 4px 16px rgba(0,0,0,.10);
+  --s3:0 12px 40px rgba(0,0,0,.14);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans Devanagari',sans-serif;background:var(--bg);color:var(--t);min-height:100vh}
+
+/* SCREENS */
+.sc{display:none}
+.sc.on{display:block;animation:fi .3s ease}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ── HOME ── */
+#sHome{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 16px 48px}
+.badge{background:var(--pl);color:var(--p);font-size:.72rem;font-weight:700;letter-spacing:.07em;padding:5px 14px;border-radius:20px;margin-bottom:16px;text-transform:uppercase}
+.htitle{font-family:'Baloo 2',cursive;font-size:clamp(1.9rem,5vw,2.7rem);font-weight:800;text-align:center;line-height:1.15;margin-bottom:6px}
+.htitle em{color:var(--p);font-style:normal}
+.hsub{color:var(--t2);font-size:.9rem;text-align:center;margin-bottom:26px;max-width:400px;line-height:1.6}
+.box{background:var(--cd);border-radius:var(--rr);box-shadow:var(--s2);padding:22px 18px;width:100%;max-width:480px;margin-bottom:13px}
+.box h3{font-family:'Baloo 2',cursive;font-size:.93rem;font-weight:700;margin-bottom:14px}
+.rows{display:flex;flex-direction:column;gap:12px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.rlbl{font-size:.86rem;color:var(--t2);font-weight:500}
+select.sel{appearance:none;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23888' stroke-width='1.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 9px center;border:1.5px solid var(--bd);border-radius:var(--rs);padding:7px 26px 7px 10px;font-size:.83rem;font-family:inherit;color:var(--t);cursor:pointer;min-width:112px}
+select.sel:focus{outline:none;border-color:var(--p)}
+.tog{position:relative;width:42px;height:23px;flex-shrink:0}
+.tog input{opacity:0;width:0;height:0}
+.tsl{position:absolute;inset:0;background:#D1D1D6;border-radius:12px;cursor:pointer;transition:background .2s}
+.tsl::before{content:'';position:absolute;width:17px;height:17px;left:3px;top:3px;background:#fff;border-radius:50%;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .2s}
+.tog input:checked+.tsl{background:var(--p)}
+.tog input:checked+.tsl::before{transform:translateX(19px)}
+.btn-go{display:block;width:100%;max-width:480px;background:linear-gradient(135deg,var(--p),var(--a));color:#fff;border:none;border-radius:var(--rr);padding:15px;font-size:1rem;font-weight:700;font-family:'Baloo 2',cursive;cursor:pointer;box-shadow:0 6px 20px rgba(232,93,4,.28);transition:transform .15s,box-shadow .15s;margin-bottom:14px}
+.btn-go:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(232,93,4,.36)}
+.ninp-wrap{width:100%;max-width:480px;margin-bottom:12px}
+.ninp-wrap label{font-size:.82rem;color:var(--t2);font-weight:600;display:block;margin-bottom:5px}
+.ninp{width:100%;border:1.5px solid var(--bd);border-radius:var(--rs);padding:10px 13px;font-size:.9rem;font-family:inherit;color:var(--t);background:var(--cd);transition:border-color .2s}
+.ninp:focus{outline:none;border-color:var(--p)}
+.hchips{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;width:100%;max-width:480px}
+.chip{background:var(--cd);border-radius:var(--rs);padding:10px 12px;text-align:center;flex:1;min-width:76px;box-shadow:var(--s1)}
+.chip .cv{font-family:'Baloo 2',cursive;font-size:1.2rem;font-weight:800;color:var(--p);display:block}
+.chip .cl{font-size:.67rem;color:var(--t3);font-weight:500}
+
+/* ── QUIZ ── */
+#sQuiz{min-height:100vh;padding-bottom:88px}
+.topb{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--bd);padding:8px 14px}
+.trow{max-width:680px;margin:0 auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.qctr{font-family:'Baloo 2',cursive;font-size:.83rem;font-weight:700;color:var(--t2)}
+.tmr{display:flex;align-items:center;gap:5px;background:var(--pl);border-radius:20px;padding:3px 11px;font-family:'Baloo 2',cursive;font-weight:700;font-size:.85rem;color:var(--p);margin-left:auto;white-space:nowrap}
+.tmr.red{background:#FEE;color:var(--r);animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+.lsrow{display:flex;gap:5px;width:100%;flex-wrap:wrap;margin-top:5px}
+.lp{display:flex;align-items:center;gap:3px;background:var(--bg);border-radius:20px;padding:3px 8px;font-size:.71rem;font-weight:600;white-space:nowrap}
+.ld{width:7px;height:7px;border-radius:50%;display:inline-block}
+.ld.c{background:var(--g)}.ld.w{background:var(--r)}.ld.s{background:var(--t3)}.ld.m{background:var(--p)}
+.ptr{height:3px;background:var(--bd)}
+.pfr{height:3px;background:linear-gradient(90deg,var(--p),var(--a));transition:width .3s}
+.ftbs{max-width:680px;margin:10px auto 0;padding:0 14px;display:flex;gap:5px;flex-wrap:wrap}
+.ft{padding:4px 11px;border-radius:20px;border:1.5px solid var(--bd);background:var(--cd);font-size:.73rem;font-weight:600;cursor:pointer;color:var(--t2);transition:all .15s;font-family:inherit}
+.ft.on,.ft:hover{background:var(--p);color:#fff;border-color:var(--p)}
+.ql{max-width:680px;margin:0 auto;padding:12px 14px 16px}
+.ql.sp{padding-bottom:90px}
+.qcd{background:var(--cd);border-radius:var(--rr);box-shadow:var(--s1);margin-bottom:13px;border:1.5px solid var(--bd);overflow:hidden;transition:box-shadow .2s}
+.qcd:hover{box-shadow:var(--s2)}
+.qhd{padding:11px 13px 8px;display:flex;gap:8px;align-items:flex-start;border-bottom:1px solid var(--bd);background:#FAFAFA}
+.qnb{background:var(--p);color:#fff;font-family:'Baloo 2',cursive;font-weight:700;font-size:.72rem;border-radius:5px;padding:2px 8px;flex-shrink:0;margin-top:2px}
+.qtxt{font-size:.9rem;line-height:1.75;color:var(--t);font-weight:500}
+.opwrap{padding:10px 12px 8px;display:flex;flex-direction:column;gap:6px}
+.obtn{display:flex;align-items:flex-start;gap:8px;background:var(--bg);border:1.5px solid var(--bd);border-radius:var(--rs);padding:8px 11px;cursor:pointer;text-align:left;width:100%;font-family:inherit;font-size:.87rem;color:var(--t);line-height:1.6;transition:all .14s}
+.obtn:hover:not(:disabled){border-color:var(--p);background:var(--pl);transform:translateX(3px)}
+.olb{font-family:'Baloo 2',cursive;font-weight:700;font-size:.8rem;color:var(--p);width:19px;flex-shrink:0;padding-top:1px}
+.obtn.ok{background:var(--gl);border-color:var(--g)}.obtn.ok .olb{color:var(--g)}
+.obtn.no{background:var(--rl);border-color:var(--r)}.obtn.no .olb{color:var(--r)}
+.obtn:disabled{cursor:default;transform:none}
+.exbox{margin:0 12px 10px;border-radius:var(--rs);padding:10px 13px;font-size:.83rem;line-height:1.7;border-left:4px solid;display:none}
+.exbox.show{display:block}
+.exbox.ok{background:var(--gl);border-color:var(--g);color:#145231}
+.exbox.no{background:var(--al);border-color:var(--a);color:#6B3A00}
+.exbox .et{font-weight:700;font-size:.86rem;margin-bottom:3px}
+.skwrap{padding:0 12px 10px;text-align:right}
+.bsk{background:none;border:1.5px solid var(--bd);color:var(--t3);font-size:.74rem;font-weight:600;padding:4px 11px;border-radius:20px;cursor:pointer;font-family:inherit;transition:all .14s}
+.bsk:hover{border-color:var(--b);color:var(--b)}
+.nores{text-align:center;padding:32px 16px;color:var(--t3);font-size:.88rem}
+
+/* SUBMIT BAR */
+.subb{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.97);backdrop-filter:blur(14px);border-top:1.5px solid var(--bd);padding:10px 14px 14px;z-index:200;box-shadow:0 -4px 14px rgba(0,0,0,.07);display:none}
+.subb.on{display:block}
+.subb-in{max-width:680px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.sust{flex:1;font-size:.78rem;color:var(--t2);line-height:1.4}
+.sust b{color:var(--p);font-family:'Baloo 2',cursive}
+.bsub{background:linear-gradient(135deg,var(--g),#27AE60);color:#fff;border:none;border-radius:var(--rs);padding:11px 20px;font-size:.89rem;font-weight:700;font-family:'Baloo 2',cursive;cursor:pointer;box-shadow:0 4px 14px rgba(26,122,62,.28);transition:transform .14s;white-space:nowrap;flex-shrink:0}
+.bsub:hover{transform:translateY(-2px)}
+
+/* MODAL */
+.mov{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:500;display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;pointer-events:none;transition:opacity .2s}
+.mov.on{opacity:1;pointer-events:all}
+.mbox{background:var(--cd);border-radius:var(--rr);padding:24px 20px;max-width:350px;width:100%;box-shadow:var(--s3);transform:scale(.93);transition:transform .2s;text-align:center}
+.mov.on .mbox{transform:scale(1)}
+.mic{font-size:2.5rem;display:block;margin-bottom:7px}
+.mtt{font-family:'Baloo 2',cursive;font-size:1.15rem;font-weight:800;color:var(--t);margin-bottom:4px}
+.msg{font-size:.83rem;color:var(--t2);line-height:1.6;margin-bottom:14px}
+.mst{display:flex;justify-content:center;gap:14px;background:var(--bg);border-radius:var(--rs);padding:10px 14px;margin-bottom:16px;flex-wrap:wrap}
+.mi{text-align:center}
+.mi .mv{font-family:'Baloo 2',cursive;font-size:1.1rem;font-weight:800;display:block}
+.mi .ml{font-size:.67rem;color:var(--t3);font-weight:600}
+.mi.c .mv{color:var(--g)}.mi.w .mv{color:var(--r)}.mi.s .mv{color:var(--t3)}
+.mbts{display:flex;gap:7px}
+.mbt{flex:1;padding:10px;border-radius:var(--rs);font-size:.86rem;font-weight:700;cursor:pointer;font-family:'Baloo 2',cursive;transition:all .14s;border:2px solid transparent}
+.mbt.cf{background:linear-gradient(135deg,var(--g),#27AE60);color:#fff;box-shadow:0 3px 10px rgba(26,122,62,.26)}
+.mbt.cf:hover{transform:translateY(-1px)}
+.mbt.ca{background:var(--bg);border-color:var(--bd);color:var(--t2)}
+.mbt.ca:hover{border-color:var(--p);color:var(--p)}
+
+/* ── RESULT ── */
+#sResult{min-height:100vh;padding:20px 14px 60px;display:none}
+#sResult.on{display:block}
+.rh{max-width:600px;margin:0 auto 18px;text-align:center}
+.rei{font-size:3rem;display:block;margin-bottom:6px}
+.rtt{font-family:'Baloo 2',cursive;font-size:1.6rem;font-weight:800;margin-bottom:4px}
+.rss{color:var(--t2);font-size:.87rem}
+
+/* MY RANK CARD */
+.mrc{max-width:600px;margin:0 auto 18px;background:linear-gradient(135deg,#FFFBEC,#FFF8E0);border:2px solid #DDAA00;border-radius:var(--rr);padding:15px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;box-shadow:0 4px 16px rgba(200,150,0,.16)}
+.mrc-rk{font-family:'Baloo 2',cursive;font-size:2.1rem;font-weight:800;color:var(--go);min-width:52px;text-align:center;line-height:1}
+.mrc-inf .mrc-nm{font-weight:700;font-size:.9rem;color:var(--t);margin-bottom:2px}
+.mrc-inf .mrc-dt{font-size:.76rem;color:var(--t2)}
+.mrc-sc{font-family:'Baloo 2',cursive;font-size:1.4rem;font-weight:800;color:var(--p);margin-left:auto}
+.mrc.loading{opacity:.6}
+
+/* SCORE CIRCLE */
+.scw{display:flex;justify-content:center;margin-bottom:17px}
+.scc{width:126px;height:126px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:conic-gradient(var(--p) 0deg,var(--bd) 0deg);box-shadow:var(--s2);position:relative}
+.scc::before{content:'';position:absolute;width:98px;height:98px;border-radius:50%;background:var(--cd)}
+.sci{position:relative;text-align:center}
+.scp{font-family:'Baloo 2',cursive;font-size:1.5rem;font-weight:800;color:var(--p);display:block;line-height:1}
+.scl{font-size:.67rem;color:var(--t3);font-weight:600}
+
+/* STATS */
+.sg{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;max-width:600px;margin:0 auto 16px}
+@media(min-width:480px){.sg{grid-template-columns:repeat(4,1fr)}}
+.sb{background:var(--cd);border-radius:var(--rr);padding:11px 8px;text-align:center;box-shadow:var(--s1);border-top:3px solid transparent}
+.sb.t{border-color:var(--p)}.sb.c{border-color:var(--g)}.sb.w{border-color:var(--r)}.sb.s{border-color:var(--t3)}
+.sb .sv{font-family:'Baloo 2',cursive;font-size:1.4rem;font-weight:800;display:block;margin-bottom:2px}
+.sb.t .sv{color:var(--p)}.sb.c .sv{color:var(--g)}.sb.w .sv{color:var(--r)}.sb.s .sv{color:var(--t3)}
+.sb .sl{font-size:.69rem;color:var(--t3);font-weight:600}
+.mkbox{max-width:600px;margin:0 auto 15px;background:linear-gradient(135deg,var(--p),var(--a));border-radius:var(--rr);padding:16px 19px;color:#fff;display:flex;justify-content:space-between;align-items:center;box-shadow:0 5px 20px rgba(232,93,4,.24);flex-wrap:wrap;gap:8px}
+.mkbox .ml{font-size:.81rem;font-weight:600;opacity:.9}
+.mkbox .mv{font-family:'Baloo 2',cursive;font-size:1.55rem;font-weight:800}
+.mkbox .mi{font-size:.71rem;opacity:.8;margin-top:2px}
+.tbox{max-width:600px;margin:0 auto 15px;background:var(--cd);border-radius:var(--rr);padding:12px 16px;box-shadow:var(--s1);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:7px}
+.tbox .tl{font-size:.83rem;color:var(--t2);font-weight:500}
+.tbox .tv{font-family:'Baloo 2',cursive;font-size:1.05rem;font-weight:700;color:var(--b)}
+.pfs{max-width:600px;margin:0 auto 15px}
+.pfs h3{font-family:'Baloo 2',cursive;font-weight:700;font-size:.92rem;margin-bottom:9px}
+.pbw{display:flex;height:13px;border-radius:20px;overflow:hidden;gap:2px}
+.pbc{background:var(--g);flex:0 0 0;transition:flex .8s ease}
+.pbr{background:var(--r);flex:0 0 0;transition:flex .8s .15s ease}
+.pbg{background:var(--bd);flex:0 0 0;transition:flex .8s .3s ease}
+.plg{display:flex;gap:13px;margin-top:6px;flex-wrap:wrap}
+.pli{display:flex;align-items:center;gap:5px;font-size:.74rem;color:var(--t2)}
+.pld{width:8px;height:8px;border-radius:50%}
+.gw{max-width:600px;margin:0 auto 15px;text-align:center}
+.gin{display:inline-flex;align-items:center;gap:9px;background:var(--cd);border-radius:var(--rr);padding:11px 20px;box-shadow:var(--s1)}
+.gl{font-family:'Baloo 2',cursive;font-size:1.8rem;font-weight:800}
+
+/* LEADERBOARD */
+.lbs{max-width:600px;margin:0 auto 18px}
+.lbs h3{font-family:'Baloo 2',cursive;font-weight:700;font-size:.95rem;margin-bottom:11px;display:flex;align-items:center;gap:7px}
+.lbtbl{width:100%;border-collapse:collapse;background:var(--cd);border-radius:var(--rr);overflow:hidden;box-shadow:var(--s1)}
+.lbtbl th{background:#F8F8F8;padding:8px 10px;font-size:.71rem;font-weight:700;color:var(--t3);text-align:left;border-bottom:1.5px solid var(--bd)}
+.lbtbl td{padding:9px 10px;font-size:.83rem;border-bottom:1px solid var(--bd);vertical-align:middle}
+.lbtbl tr:last-child td{border-bottom:none}
+.lbtbl tr.me td{background:var(--pl)}
+.rbdg{display:inline-flex;align-items:center;justify-content:center;width:23px;height:23px;border-radius:50%;font-family:'Baloo 2',cursive;font-weight:800;font-size:.74rem}
+.rbdg.r1{background:#FFD700;color:#7A5800}
+.rbdg.r2{background:#C0C0C0;color:#404040}
+.rbdg.r3{background:#CD7F32;color:#5C3200}
+.rbdg.rn{background:var(--bg);color:var(--t2)}
+.lbn{font-weight:600;color:var(--t)}
+.lbsc{font-family:'Baloo 2',cursive;font-weight:700;color:var(--p)}
+.lbpct{font-size:.74rem;color:var(--t3)}
+.lbtm{font-size:.74rem;color:var(--b)}
+.lbst{text-align:center;padding:18px;color:var(--t3);font-size:.84rem}
+
+/* API STATUS */
+.api-status{max-width:600px;margin:0 auto 14px;border-radius:var(--rs);padding:10px 14px;font-size:.8rem;display:flex;align-items:center;gap:8px}
+.api-status.loading{background:var(--bl);color:var(--b)}
+.api-status.success{background:var(--gl);color:var(--g)}
+.api-status.error{background:var(--rl);color:var(--r)}
+.api-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.api-status.loading .api-dot{background:var(--b);animation:blink .8s infinite}
+.api-status.success .api-dot{background:var(--g)}
+.api-status.error .api-dot{background:var(--r)}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* ACTIONS */
+.acts{max-width:600px;margin:0 auto;display:flex;gap:8px;flex-wrap:wrap}
+.abt{flex:1;padding:12px 13px;border-radius:var(--rs);font-size:.89rem;font-weight:700;cursor:pointer;font-family:'Baloo 2',cursive;transition:all .14s;border:2px solid transparent}
+.abt.pr{background:linear-gradient(135deg,var(--p),var(--a));color:#fff;box-shadow:0 4px 14px rgba(232,93,4,.25)}
+.abt.pr:hover{transform:translateY(-2px)}
+.abt.ou{background:var(--cd);border-color:var(--bd);color:var(--t2)}
+.abt.ou:hover{border-color:var(--p);color:var(--p)}
+
+/* TOAST */
+.toast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%) translateY(55px);background:#1C1C1E;color:#fff;padding:8px 16px;border-radius:20px;font-size:.79rem;font-weight:600;z-index:9999;opacity:0;transition:all .22s;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(max-width:375px){.qtxt{font-size:.85rem}.obtn{font-size:.83rem}}
+</style>
+</head>
+<body>
+<div class="toast" id="toast"></div>
+
+<!-- ═══════════ HOME ═══════════ -->
+<div id="sHome" class="sc on">
+  <span class="badge">🏛️ Rajasthan GK</span>
+  <h1 class="htitle">Quiz <em>Master</em></h1>
+  <p class="hsub">EO · RO · Patwari · RAS — सभी प्रतियोगी परीक्षाओं के लिए</p>
+
+  <div class="ninp-wrap">
+    <label>👤 आपका नाम (Leaderboard के लिए ज़रूरी)</label>
+    <input class="ninp" id="pname" type="text" placeholder="अपना नाम लिखें..." maxlength="30">
+  </div>
+
+  <div class="box">
+    <h3>⚙️ Quiz Settings</h3>
+    <div class="rows">
+      <div class="row"><span class="rlbl">❓ प्रश्नों की संख्या</span>
+        <select class="sel" id="cfgQ"><option value="5">5</option><option value="10" selected>10</option><option value="20">20</option><option value="all">सभी</option></select>
+      </div>
+      <div class="row"><span class="rlbl">⏱️ Timer</span>
+        <select class="sel" id="cfgT"><option value="0">कोई नहीं</option><option value="30">30 सेकंड</option><option value="60" selected>60 सेकंड</option><option value="120">2 मिनट</option></select>
+      </div>
+      <div class="row"><span class="rlbl">➖ Negative Marking (−⅓)</span>
+        <label class="tog"><input type="checkbox" id="cfgN" checked><span class="tsl"></span></label>
+      </div>
+      <div class="row"><span class="rlbl">🔀 प्रश्न Shuffle करें</span>
+        <label class="tog"><input type="checkbox" id="cfgS" checked><span class="tsl"></span></label>
+      </div>
+      <div class="row"><span class="rlbl">👁️ व्याख्या दिखाएं</span>
+        <label class="tog"><input type="checkbox" id="cfgE" checked><span class="tsl"></span></label>
+      </div>
+    </div>
+  </div>
+
+  <button class="btn-go" onclick="startQuiz()">🚀 Quiz शुरू करें</button>
+
+  <div class="hchips">
+    <div class="chip"><span class="cv" id="hq">0</span><span class="cl">कुल प्रश्न</span></div>
+    <div class="chip"><span class="cv" id="ha">0</span><span class="cl">Attempts</span></div>
+    <div class="chip"><span class="cv" id="hp">—</span><span class="cl">खिलाड़ी</span></div>
+    <div class="chip"><span class="cv" id="hb">—</span><span class="cl">Best Score</span></div>
+  </div>
+</div>
+
+<!-- ═══════════ QUIZ ═══════════ -->
+<div id="sQuiz" class="sc">
+  <div class="topb">
+    <div class="trow">
+      <span class="qctr" id="qctr">0/0</span>
+      <div class="tmr" id="tmr" style="display:none">⏱️ <span id="tdisp">01:00</span></div>
+    </div>
+    <div class="trow">
+      <div class="lsrow">
+        <span class="lp"><span class="ld m"></span>कुल:<b id="lt">0</b></span>
+        <span class="lp"><span class="ld c"></span>सही:<b id="lc">0</b></span>
+        <span class="lp"><span class="ld w"></span>गलत:<b id="lw">0</b></span>
+        <span class="lp"><span class="ld s"></span>शेष:<b id="ls">0</b></span>
+        <span class="lp">अंक:<b id="lm">0</b></span>
+      </div>
+    </div>
+  </div>
+  <div class="ptr"><div class="pfr" id="pfr" style="width:0%"></div></div>
+  <div class="ftbs">
+    <button class="ft on" onclick="setF('all',this)">सभी</button>
+    <button class="ft" onclick="setF('correct',this)">✓ सही</button>
+    <button class="ft" onclick="setF('wrong',this)">✗ गलत</button>
+    <button class="ft" onclick="setF('unanswered',this)">⏭ शेष</button>
+    <button class="ft" onclick="setF('skipped',this)">⟳ Skip</button>
+  </div>
+  <div class="ql sp" id="ql"></div>
+</div>
+
+<!-- SUBMIT BAR -->
+<div class="subb" id="subb">
+  <div class="subb-in">
+    <div class="sust"><b id="sa">0</b>/<b id="st2">0</b> attempt किए<br><span id="sr" style="color:var(--t3)"></span></div>
+    <button class="bsub" onclick="openMod()">✅ Submit Quiz</button>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="mov" id="mod">
+  <div class="mbox">
+    <span class="mic">📋</span>
+    <div class="mtt">Quiz Submit करें?</div>
+    <div class="msg">Submit के बाद उत्तर नहीं बदल सकते।</div>
+    <div class="mst">
+      <div class="mi c"><span class="mv" id="mc">0</span><span class="ml">सही ✓</span></div>
+      <div class="mi w"><span class="mv" id="mw">0</span><span class="ml">गलत ✗</span></div>
+      <div class="mi s"><span class="mv" id="mu">0</span><span class="ml">शेष ⏭</span></div>
+    </div>
+    <div class="mbts">
+      <button class="mbt ca" onclick="closeMod()">वापस जाएं</button>
+      <button class="mbt cf" onclick="confirmSub()">हाँ, Submit करें</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ RESULT ═══════════ -->
+<div id="sResult" class="sc">
+  <div class="rh">
+    <span class="rei" id="rei">🎉</span>
+    <h2 class="rtt" id="rtt">Quiz पूर्ण!</h2>
+    <p class="rss" id="rss"></p>
+  </div>
+
+  <!-- MY RANK -->
+  <div class="mrc loading" id="mrc">
+    <div class="mrc-rk" id="mrk">#—</div>
+    <div class="mrc-inf">
+      <div class="mrc-nm" id="mnm">—</div>
+      <div class="mrc-dt" id="mdt">लोड हो रहा है...</div>
+    </div>
+    <div class="mrc-sc" id="msc">—%</div>
+  </div>
+
+  <!-- API STATUS -->
+  <div class="api-status loading" id="apiSt">
+    <div class="api-dot"></div>
+    <span id="apiMsg">Claude AI से leaderboard sync हो रहा है...</span>
+  </div>
+
+  <div class="scw">
+    <div class="scc" id="scc">
+      <div class="sci"><span class="scp" id="rpct">0%</span><span class="scl">Score</span></div>
+    </div>
+  </div>
+
+  <div class="sg">
+    <div class="sb t"><span class="sv" id="rt">0</span><span class="sl">कुल</span></div>
+    <div class="sb c"><span class="sv" id="rc">0</span><span class="sl">सही ✓</span></div>
+    <div class="sb w"><span class="sv" id="rw">0</span><span class="sl">गलत ✗</span></div>
+    <div class="sb s"><span class="sv" id="rsk">0</span><span class="sl">छोड़े</span></div>
+  </div>
+
+  <div class="mkbox">
+    <div>
+      <div class="ml">कुल अंक (Negative Marking सहित)</div>
+      <div class="mv" id="rmk">0/0</div>
+      <div class="mi" id="rmki"></div>
+    </div>
+    <div style="text-align:right">
+      <div class="ml">Accuracy</div>
+      <div class="mv" id="racc">0%</div>
+    </div>
+  </div>
+
+  <div class="tbox">
+    <span class="tl">⏱️ लिया गया समय</span>
+    <span class="tv" id="rtm">--:--</span>
+  </div>
+
+  <div class="pfs">
+    <h3>📊 Performance</h3>
+    <div class="pbw"><div class="pbc" id="pbc"></div><div class="pbr" id="pbr"></div><div class="pbg" id="pbg"></div></div>
+    <div class="plg">
+      <div class="pli"><div class="pld" style="background:var(--g)"></div>सही</div>
+      <div class="pli"><div class="pld" style="background:var(--r)"></div>गलत</div>
+      <div class="pli"><div class="pld" style="background:var(--bd)"></div>छोड़े</div>
+    </div>
+  </div>
+
+  <div class="gw">
+    <div class="gin">
+      <span class="gl" id="rg">—</span>
+      <div>
+        <div style="font-weight:700;color:var(--t)" id="rgl">Grade</div>
+        <div style="font-size:.74rem;color:var(--t2)" id="rgm"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEADERBOARD -->
+  <div class="lbs">
+    <h3>🏆 Leaderboard <span id="lbcnt" style="font-size:.74rem;color:var(--t3);font-weight:400"></span></h3>
+    <div id="lbwrap"><div class="lbst">⏳ लोड हो रहा है...</div></div>
+  </div>
+
+  <div class="acts">
+    <button class="abt pr" onclick="retake()">🔄 फिर से Quiz दें</button>
+    <button class="abt ou" onclick="goHome()">🏠 Home</button>
+  </div>
+</div>
+
+<script>
+/* ════════════════════════════════════════
+   QUESTION BANK
+════════════════════════════════════════ */
+const QB=[
+  {cat:"इतिहास",q:"निम्न में से किस किसान आन्दोलन से 'कांगड़ काण्ड' का सम्बन्ध था?",opts:["शेखावाटी","मारवाड़","बीकानेर","बेगूं"],ans:3,exp:"कांगड़ काण्ड (1947) बेगूं किसान आन्दोलन से सम्बन्धित था।"},
+  {cat:"इतिहास",q:"रानी रंग देवी का ऐतिहासिक जौहर सम्बन्धित था –",opts:["चित्तौड़गढ़ से","सिवाणा से","रणथम्भौर से","जालौर से"],ans:1,exp:"रानी रंग देवी का जौहर सिवाणा (बाड़मेर) से, 1308 ई. में।"},
+  {cat:"इतिहास",q:"दिवेर के युद्ध में महाराणा प्रताप ने किसे पराजित किया?",opts:["शाहबाज खान","सुल्तान खां","रहीम","जलाल खां"],ans:1,exp:"दिवेर के युद्ध (1582) में महाराणा प्रताप ने मुगल सेनानायक सुल्तान खां को पराजित किया।"},
+  {cat:"इतिहास",q:"लाडली दास किस चित्रकला शैली का चित्रकार था?",opts:["किशनगढ़","जैसलमेर","बूंदी","अलवर"],ans:0,exp:"लाडली दास किशनगढ़ चित्रकला शैली का प्रसिद्ध चित्रकार था।"},
+  {cat:"इतिहास",q:"'अभेड़ा महल' कहां स्थित है?",opts:["डूंगरपुर","बूंदी","बीकानेर","कोटा"],ans:1,exp:"अभेड़ा महल बूंदी में स्थित है।"},
+  {cat:"इतिहास",q:"'कल्लाजी राठौड़ की समाधि' कहां है?",opts:["चित्तौड़गढ़","गागरोण दुर्ग","मेहरानगढ़","कुंभलगढ़"],ans:1,exp:"कल्लाजी राठौड़ की समाधि गागरोण दुर्ग (झालावाड़) में है।"},
+  {cat:"इतिहास",q:"मालव संवत् का प्रारम्भ कब हुआ?",opts:["78 ई. से","58 ई.पू. से","320 ई. से","57 ई.पू. से"],ans:1,exp:"मालव संवत् 58 ई.पू. से। 78 ई. से शक संवत् है।"},
+  {cat:"इतिहास",q:"बूंदी में सती प्रथा के विरुद्ध वातावरण किसने बनाया?",opts:["रॉबिन्सन","सी.ई. बर्टन","जेम्स टॉड","जॉन लुड्लो"],ans:1,exp:"सी.ई. बर्टन ने बूंदी के शासक पर दबाव डालकर सती प्रथा के विरुद्ध वातावरण बनाया।"},
+  {cat:"भूगोल",q:"राजस्थान में नॉन-कैल्साइट ब्राउन मृदा किन जिलों में पाई जाती है?",opts:["जालोर, पाली, बालोतरा","प्रतापगढ़, डूंगरपुर, बांसवाड़ा","गंगानगर, चूरू, बीकानेर","जयपुर, सीकर, झुंझुनूं"],ans:1,exp:"यह मृदा प्रतापगढ़, डूंगरपुर व बांसवाड़ा में पाई जाती है।"},
+  {cat:"भूगोल",q:"जयपुर, दौसा और टोंक किस पर्यटन परिपथ में हैं?",opts:["वागड़","ढूंढार","गोडवार","मेरवाड़ा"],ans:1,exp:"ये तीनों ढूंढार पर्यटन परिपथ में सम्मिलित हैं।"},
+  {cat:"भूगोल",q:"सिद्धमुख परियोजना से कौनसे स्थान सिंचित होते हैं?",opts:["सुमेरपुर-एरिनपुरा","धरियावाड़-सलूम्बर","राजगढ़-तारानगर","केकड़ी-सरवर"],ans:2,exp:"सिद्धमुख परियोजना से राजगढ़ एवं तारानगर (चूरू) सिंचित होते हैं।"},
+  {cat:"भूगोल",q:"राजस्थान में परम्परागत जल संरक्षण तकनीक कौनसी नहीं है?",opts:["झालरा","पैंडा","टोबा","नाडी"],ans:1,exp:"पैंडा राजस्थान की परंपरागत जल संरक्षण तकनीक नहीं है।"},
+  {cat:"भूगोल",q:"कमलनाथ से ऊँची और अचलगढ़ से नीची अरावली चोटी कौनसी है?",opts:["सिरावास","लीलागढ़","रघुनाथगढ़","सज्जनगढ़"],ans:2,exp:"रघुनाथगढ़ (1055 मी.) — कमलनाथ (1001 मी.) से ऊँची, अचलगढ़ (1380 मी.) से नीची।"},
+  {cat:"भूगोल",q:"'डामोर' जनजाति मुख्यतः कहाँ निवास करती है?",opts:["पिण्डवाड़ा तहसील","किशनगंज तहसील","शाहबाद पंचायत समिति","सीमलवाड़ा पंचायत समिति"],ans:3,exp:"डामोर जनजाति मुख्यतः सीमलवाड़ा पंचायत समिति (डूंगरपुर) में।"},
+  {cat:"राजव्यवस्था",q:"राजस्थान गारंटी अधिनियम 2011 को राज्यपाल की स्वीकृति कब मिली?",opts:["15 अगस्त 2011","30 सितम्बर 2011","26 जनवरी 2012","1 नवम्बर 2011"],ans:1,exp:"30 सितम्बर 2011 को।"},
+  {cat:"राजव्यवस्था",q:"19वें संविधान संशोधन (1966) से क्या बदलाव हुआ?",opts:["मतदान आयु घटी","निर्वाचन न्यायाधिकरण समाप्त","राज्यसभा सीटें बढ़ीं","आपातकाल प्रावधान बदले"],ans:1,exp:"निर्वाचन आयोग की न्यायाधिकरण नियुक्ति शक्ति समाप्त हुई।"},
+  {cat:"राजव्यवस्था",q:"अफीम निर्यात के लिए कानून बनाने का अधिकार किसे है?",opts:["राज्य विधायिका","दोनों को","संघीय संसद","स्थानीय निकाय"],ans:2,exp:"अफीम संघ सूची का विषय है — केवल संघीय संसद।"},
+  {cat:"राजव्यवस्था",q:"NITI आयोग का कौनसा कार्यालय डेटा-संचालित नीति बनाता है?",opts:["NATMO","DMEO","रजिस्ट्रार जनरल","सर्वे ऑफ इंडिया"],ans:1,exp:"DMEO (Development Monitoring and Evaluation Office)।"},
+  {cat:"संस्कृति",q:"जहूर खां मेवाती किस लोक वाद्य के कलाकार हैं?",opts:["रावण हत्था","अलगोजा","पुंगी","भपंग"],ans:3,exp:"भपंग वाद्य यंत्र के विश्व प्रसिद्ध कलाकार।"},
+  {cat:"संस्कृति",q:"राजस्थानी लोक संगीत में सुषिर वाद्य कौनसे हैं?",opts:["अलंगोजा, भपंग, सतारा","केवल अलंगोजा","अलंगोजा और भपंग","अलंगोजा, सतारा और नड़"],ans:3,exp:"सुषिर (फूंककर बजाने वाले): अलंगोजा, सतारा और नड़।"},
+  {cat:"संस्कृति",q:"निम्नलिखित में से पुरुषों का वस्त्र नहीं है?",opts:["जामा","चोगा","अंगरखी","लप्पा"],ans:3,exp:"लप्पा पुरुषों का वस्त्र नहीं है।"},
+  {cat:"समसामयिकी",q:"नवम्बर 2024 में बोत्सवाना का राष्ट्रपति कौन बना?",opts:["डुमेलांग सेल्सहांडो","टेरेंस रेनोवाने","ड्यूमा बोको","मेफाटो रीटाइल"],ans:2,exp:"ड्यूमा बोको नवम्बर 2024 में बोत्सवाना के नये राष्ट्रपति बने।"},
+  {cat:"समसामयिकी",q:"55वें IFFI में 'गोल्डन पीकॉक' किस फिल्म को मिला?",opts:["Into the Darkness","Endless Borders","Toxic","I Have Electric Dreams"],ans:1,exp:"'Endless Borders' को 55वें IFFI (2024) में Golden Peacock Award।"},
+  {cat:"समसामयिकी",q:"C-DOT ने 5G के लिए किस IIT के साथ समझौता किया?",opts:["IIT रुड़की","IIT जोधपुर","IIT गुवाहाटी","IIT दिल्ली"],ans:1,exp:"C-DOT ने IIT जोधपुर के साथ नवम्बर 2024 में समझौता किया।"},
+  {cat:"समसामयिकी",q:"BBC यंग स्पोर्ट्स पर्सनेलिटी 2024 के टॉप 3 में कौन नहीं था?",opts:["विलियम एलार्ड","एलेक्स स्कॉट","स्काई ब्राउन","ल्यूक लिटलर"],ans:1,exp:"एलेक्स स्कॉट नहीं। विलियम एलार्ड, स्काई ब्राउन और ल्यूक लिटलर शामिल थे।"},
+  {cat:"समसामयिकी",q:"बंजारा विरासत संग्रहालय का उद्घाटन किस राज्य में हुआ?",opts:["गुजरात","महाराष्ट्र","राजस्थान","मध्य प्रदेश"],ans:1,exp:"महाराष्ट्र में अक्टूबर 2024 में।"},
+];
+
+/* ════════════════════════════════════════
+   STATE
+════════════════════════════════════════ */
+const LBL=['A','B','C','D'];
+let cfg={},pool=[],st=[],flt='all';
+let tInt=null,tLeft=0,t0=null,t1=null;
+let myName='',myEntry=null;
+let loc=JSON.parse(localStorage.getItem('rqap')||'{"att":0,"best":null}');
+
+/* ════════════════════════════════════════
+   CLAUDE API — LEADERBOARD MANAGER
+   Claude AI manages all leaderboard data
+   as structured JSON through conversation
+════════════════════════════════════════ */
+
+// In-memory leaderboard (seeded from API response)
+let lbData = JSON.parse(localStorage.getItem('rq_lb_cache') || '[]');
+
+async function callClaudeAPI(prompt, systemPrompt) {
+  const res = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      model: 'claude-sonnet-4-20250514',
+      max_tokens: 1000,
+      system: systemPrompt,
+      messages: [{ role: 'user', content: prompt }]
+    })
+  });
+  if (!res.ok) throw new Error('API error: ' + res.status);
+  const data = await res.json();
+  return data.content[0].text.trim();
+}
+
+async function submitToLeaderboard(entry) {
+  // Store new entry in local cache first
+  let board = [...lbData];
+  board = board.filter(e => e.name !== entry.name);
+  board.push(entry);
+  board.sort((a, b) => b.marks - a.marks || a.timeMs - b.timeMs);
+  board = board.slice(0, 50);
+  lbData = board;
+  localStorage.setItem('rq_lb_cache', JSON.stringify(board));
+
+  // Now call Claude API to process and validate the leaderboard
+  const systemPrompt = `You are a leaderboard manager for a Rajasthan GK Quiz app. 
+You receive a JSON array of player scores and must return a clean, sorted leaderboard JSON.
+Rules:
+- Sort by marks (highest first), then by timeMs (lowest first) for ties
+- Keep only the best score per player name
+- Keep top 50 entries maximum
+- Return ONLY valid JSON array, no explanation, no markdown, no backticks
+Each entry has: name, marks, correct, wrong, skipped, pct, total, timeMs, ts`;
+
+  const prompt = `Current leaderboard data (add new entry and return cleaned sorted leaderboard):
+New entry: ${JSON.stringify(entry)}
+Current board: ${JSON.stringify(board)}
+Return only the JSON array.`;
+
+  try {
+    const response = await callClaudeAPI(prompt, systemPrompt);
+    const parsed = JSON.parse(response);
+    if (Array.isArray(parsed) && parsed.length > 0) {
+      lbData = parsed;
+      localStorage.setItem('rq_lb_cache', JSON.stringify(parsed));
+      return parsed;
+    }
+  } catch (e) {
+    console.log('API parse error, using local cache');
+  }
+  return lbData;
+}
+
+async function getLeaderboardFromAPI() {
+  if (lbData.length === 0) return [];
+
+  const systemPrompt = `You are a leaderboard display manager. Given player score data, return a clean sorted JSON array.
+Sort by marks descending, then timeMs ascending for ties.
+Return ONLY valid JSON array, no explanation.`;
+
+  const prompt = `Return this leaderboard sorted properly: ${JSON.stringify(lbData)}`;
+
+  try {
+    const response = await callClaudeAPI(prompt, systemPrompt);
+    const parsed = JSON.parse(response);
+    if (Array.isArray(parsed)) {
+      lbData = parsed;
+      localStorage.setItem('rq_lb_cache', JSON.stringify(parsed));
+      return parsed;
+    }
+  } catch (e) {
+    console.log('Using cached leaderboard');
+  }
+  return lbData;
+}
+
+/* ════════════════════════════════════════
+   HOME INIT
+════════════════════════════════════════ */
+function initHome() {
+  document.getElementById('hq').textContent = QB.length;
+  document.getElementById('ha').textContent = loc.att;
+  document.getElementById('hb').textContent = loc.best !== null ? loc.best + '%' : '—';
+  document.getElementById('hp').textContent = lbData.length || '—';
+  const sn = localStorage.getItem('rq_pname');
+  if (sn) document.getElementById('pname').value = sn;
+}
+initHome();
+
+/* ════════════════════════════════════════
+   START QUIZ
+════════════════════════════════════════ */
+function startQuiz() {
+  const rn = document.getElementById('pname').value.trim();
+  if (!rn) { showToast('⚠️ कृपया पहले अपना नाम लिखें!'); document.getElementById('pname').focus(); return; }
+  myName = rn;
+  localStorage.setItem('rq_pname', rn);
+
+  const cv = document.getElementById('cfgQ').value;
+  cfg = {
+    count : cv === 'all' ? QB.length : parseInt(cv),
+    timer : parseInt(document.getElementById('cfgT').value),
+    neg   : document.getElementById('cfgN').checked,
+    sh    : document.getElementById('cfgS').checked,
+    exp   : document.getElementById('cfgE').checked,
+  };
+
+  let qs = [...QB];
+  if (cfg.sh) qs = qs.sort(() => Math.random() - .5);
+  pool = qs.slice(0, cfg.count);
+  st = Array(pool.length).fill(null);
+  flt = 'all'; t0 = Date.now();
+
+  showSc('sQuiz');
+  updateBar(); renderQ();
+  document.getElementById('subb').classList.add('on');
+  if (cfg.timer > 0) startTimer();
+}
+
+/* ════════════════════════════════════════
+   TIMER
+════════════════════════════════════════ */
+function startTimer() {
+  tLeft = cfg.timer * pool.length;
+  document.getElementById('tmr').style.display = 'flex';
+  rdrTimer();
+  tInt = setInterval(() => {
+    tLeft--;
+    rdrTimer();
+    if (tLeft <= 0) { clearInterval(tInt); autoEnd(); }
+  }, 1000);
+}
+function rdrTimer() {
+  const m = Math.floor(tLeft / 60), s = tLeft % 60;
+  document.getElementById('tdisp').textContent = String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+  document.getElementById('tmr').classList.toggle('red', tLeft <= 30);
+}
+function autoEnd() {
+  st = st.map(x => x === null ? 'skipped' : x);
+  renderQ(); setTimeout(doResult, 500);
+}
+
+/* ════════════════════════════════════════
+   RENDER QUESTIONS
+════════════════════════════════════════ */
+function renderQ() {
+  const c = document.getElementById('ql');
+  c.innerHTML = ''; let v = 0;
+  pool.forEach((q, i) => {
+    const s = st[i];
+    if (flt === 'correct'    && s !== 'correct')    return;
+    if (flt === 'wrong'      && s !== 'wrong')       return;
+    if (flt === 'unanswered' && s !== null)          return;
+    if (flt === 'skipped'    && s !== 'skipped')     return;
+    v++; c.appendChild(buildCard(q, i));
+  });
+  if (!v) c.innerHTML = '<div class="nores">🔍 इस फ़िल्टर में कोई प्रश्न नहीं।</div>';
+  updateBar();
+}
+
+function buildCard(q, i) {
+  const s = st[i], done = s !== null;
+  const cc = {इतिहास:'#E85D04',भूगोल:'#1B5FA8',राजव्यवस्था:'#1A7A3E',संस्कृति:'#7B2D8B',समसामयिकी:'#C55A11'}[q.cat]||'#888';
+  let oh = '';
+  q.opts.forEach((o, j) => {
+    let cl = done && j === q.ans ? 'ok' : '';
+    oh += `<button class="obtn ${cl}" ${done?'disabled':''} onclick="choose(${i},${j},this)">
+      <span class="olb">${LBL[j]})</span><span>${o}</span>
+      ${done && j===q.ans ? '<span style="margin-left:auto;color:var(--g);font-weight:700">✓</span>' : ''}
+    </button>`;
+  });
+  let rb = '';
+  if (done && cfg.exp) {
+    const ok = s === 'correct';
+    rb = `<div class="exbox show ${ok?'ok':'no'}"><div class="et">${ok ? '✅ सही उत्तर!' : `❌ गलत! सही: ${LBL[q.ans]}) ${q.opts[q.ans]}`}</div><b>व्याख्या:</b> ${q.exp}</div>`;
+  }
+  const sk = !done ? `<div class="skwrap"><button class="bsk" onclick="skipQ(${i})">⟳ Skip</button></div>` : '';
+  const d = document.createElement('div');
+  d.className = 'qcd'; d.id = 'qc' + i;
+  d.innerHTML = `<div class="qhd"><span class="qnb">Q${i+1}</span>
+    <div style="flex:1"><span style="display:inline-block;background:${cc}1A;color:${cc};font-size:.67rem;font-weight:700;padding:2px 7px;border-radius:4px;margin-bottom:4px">${q.cat}</span>
+    <div class="qtxt">${q.q.replace(/\n/g,'<br>')}</div></div></div>
+    <div class="opwrap" id="op${i}">${oh}</div>${rb}${sk}`;
+  return d;
+}
+
+/* ════════════════════════════════════════
+   CHOOSE / SKIP
+════════════════════════════════════════ */
+function choose(qi, ch, btn) {
+  if (st[qi] !== null) return;
+  const q = pool[qi];
+  st[qi] = ch === q.ans ? 'correct' : 'wrong';
+  document.getElementById('op' + qi).querySelectorAll('.obtn').forEach((b, j) => {
+    b.disabled = true;
+    if (j === q.ans) { b.classList.add('ok'); b.innerHTML += '<span style="margin-left:auto;color:var(--g);font-weight:700">✓</span>'; }
+    else if (j === ch && ch !== q.ans) b.classList.add('no');
+  });
+  document.getElementById('qc' + qi)?.querySelector('.skwrap')?.remove();
+  if (cfg.exp) {
+    const ok = st[qi] === 'correct';
+    const rb = document.createElement('div');
+    rb.className = `exbox show ${ok ? 'ok' : 'no'}`;
+    rb.innerHTML = `<div class="et">${ok ? '✅ सही उत्तर!' : `❌ गलत! सही: ${LBL[q.ans]}) ${q.opts[q.ans]}`}</div><b>व्याख्या:</b> ${q.exp}`;
+    document.getElementById('qc' + qi).appendChild(rb);
+  }
+  updateBar();
+  showToast(st[qi] === 'correct' ? '✅ सही!' : '❌ गलत!');
+  if (st.every(x => x !== null)) setTimeout(() => { if (tInt) clearInterval(tInt); doResult(); }, 600);
+}
+
+function skipQ(qi) {
+  if (st[qi] !== null) return;
+  st[qi] = 'skipped';
+  const c = document.getElementById('qc' + qi);
+  c?.querySelector('.skwrap')?.remove();
+  c?.querySelectorAll('.obtn').forEach(b => b.disabled = true);
+  const inf = document.createElement('div');
+  inf.style.cssText = 'padding:7px 12px 10px;font-size:.77rem;color:var(--t3)';
+  inf.textContent = '⟳ Skip किया गया';
+  c?.appendChild(inf);
+  updateBar();
+}
+
+/* ════════════════════════════════════════
+   TOP BAR UPDATE
+════════════════════════════════════════ */
+function updateBar() {
+  const an = st.filter(x => x !== null).length;
+  const co = st.filter(x => x === 'correct').length;
+  const wr = st.filter(x => x === 'wrong').length;
+  const re = st.filter(x => x === null).length;
+  const mk = cfg.neg ? (co - wr / 3).toFixed(2) : co;
+  document.getElementById('qctr').textContent = `प्रश्न ${an}/${pool.length}`;
+  document.getElementById('lt').textContent = pool.length;
+  document.getElementById('lc').textContent = co;
+  document.getElementById('lw').textContent = wr;
+  document.getElementById('ls').textContent = re;
+  document.getElementById('lm').textContent = mk;
+  document.getElementById('pfr').style.width = Math.round(an / pool.length * 100) + '%';
+  document.getElementById('sa').textContent = an;
+  document.getElementById('st2').textContent = pool.length;
+  document.getElementById('sr').textContent = re > 0 ? `${re} प्रश्न बाकी हैं` : '✅ सभी attempt हो गए!';
+}
+
+/* ════════════════════════════════════════
+   FILTER
+════════════════════════════════════════ */
+function setF(t, el) {
+  flt = t;
+  document.querySelectorAll('.ft').forEach(b => b.classList.remove('on'));
+  el.classList.add('on'); renderQ();
+}
+
+/* ════════════════════════════════════════
+   SUBMIT MODAL
+════════════════════════════════════════ */
+function openMod() {
+  document.getElementById('mc').textContent = st.filter(x => x === 'correct').length;
+  document.getElementById('mw').textContent = st.filter(x => x === 'wrong').length;
+  document.getElementById('mu').textContent = st.filter(x => x === null).length;
+  document.getElementById('mod').classList.add('on');
+}
+function closeMod() { document.getElementById('mod').classList.remove('on'); }
+function confirmSub() {
+  closeMod();
+  st = st.map(x => x === null ? 'skipped' : x);
+  if (tInt) clearInterval(tInt);
+  document.getElementById('subb').classList.remove('on');
+  renderQ(); setTimeout(doResult, 300);
+}
+
+/* ════════════════════════════════════════
+   RESULT + API LEADERBOARD
+════════════════════════════════════════ */
+async function doResult() {
+  t1 = Date.now();
+  if (tInt) clearInterval(tInt);
+
+  const tot = pool.length;
+  const co  = st.filter(x => x === 'correct').length;
+  const wr  = st.filter(x => x === 'wrong').length;
+  const sk  = st.filter(x => x === 'skipped' || x === null).length;
+  const mk  = cfg.neg ? co - wr / 3 : co;
+  const pct = Math.round(co / tot * 100);
+  const acc = tot - sk > 0 ? Math.round(co / (tot - sk) * 100) : 0;
+  const el  = Math.round((t1 - t0) / 1000);
+
+  myEntry = { name: myName, marks: parseFloat(mk.toFixed(2)), correct: co, wrong: wr, skipped: sk, pct, total: tot, timeMs: el * 1000, ts: Date.now() };
+
+  // Grade
+  const gd = pct>=90 ? {g:'A+',l:'Outstanding 🌟',c:'#C9860A'}
+           : pct>=75 ? {g:'A',l:'Excellent 🎯',c:'#1A7A3E'}
+           : pct>=60 ? {g:'B',l:'Good 👍',c:'#1B5FA8'}
+           : pct>=45 ? {g:'C',l:'Average 📚',c:'#E85D04'}
+           :           {g:'D',l:'Need Practice 💪',c:'#C0392B'};
+
+  // Fill result screen
+  document.getElementById('rei').textContent  = pct>=80?'🏆':pct>=60?'🎯':pct>=40?'📚':'💪';
+  document.getElementById('rtt').textContent  = pct>=80?'शानदार प्रदर्शन!':pct>=60?'अच्छा प्रदर्शन!':'और अभ्यास करें!';
+  document.getElementById('rss').textContent  = `${tot} में से ${co} सही — ${pct}%`;
+  document.getElementById('rpct').textContent = pct + '%';
+  document.getElementById('rt').textContent   = tot;
+  document.getElementById('rc').textContent   = co;
+  document.getElementById('rw').textContent   = wr;
+  document.getElementById('rsk').textContent  = sk;
+  document.getElementById('rmk').textContent  = mk.toFixed(2) + ' / ' + tot;
+  document.getElementById('rmki').textContent = cfg.neg ? `(${co} − ${wr}/3)` : '(No Negative Marking)';
+  document.getElementById('racc').textContent = acc + '%';
+  document.getElementById('rg').textContent   = gd.g;
+  document.getElementById('rg').style.color   = gd.c;
+  document.getElementById('rgl').textContent  = gd.l;
+  document.getElementById('rgm').textContent  = pct>=60 ? 'बधाई! परीक्षा के लिए तैयार हैं।' : 'और अभ्यास करें!';
+
+  const em = Math.floor(el/60), es = el%60;
+  document.getElementById('rtm').textContent = String(em).padStart(2,'0') + ':' + String(es).padStart(2,'0');
+  document.getElementById('scc').style.background = `conic-gradient(var(--p) ${Math.round(pct/100*360)}deg, var(--bd) ${Math.round(pct/100*360)}deg)`;
+
+  // My rank card — initial state
+  document.getElementById('mnm').textContent = myName;
+  document.getElementById('msc').textContent = pct + '%';
+  document.getElementById('mrk').textContent = '#—';
+  document.getElementById('mdt').textContent = 'लोड हो रहा है...';
+
+  setTimeout(() => {
+    document.getElementById('pbc').style.flex = co;
+    document.getElementById('pbr').style.flex = wr;
+    document.getElementById('pbg').style.flex = sk;
+  }, 200);
+
+  loc.att++;
+  if (loc.best === null || pct > loc.best) loc.best = pct;
+  localStorage.setItem('rqap', JSON.stringify(loc));
+
+  showSc('sResult');
+
+  // ── CALL CLAUDE API FOR LEADERBOARD ──
+  setApiStatus('loading', 'Claude AI से leaderboard sync हो रहा है...');
+  document.getElementById('lbwrap').innerHTML = '<div class="lbst">⏳ Claude AI leaderboard process कर रहा है...</div>';
+
+  try {
+    const board = await submitToLeaderboard(myEntry);
+    if (board && board.length > 0) {
+      setApiStatus('success', `✅ Claude AI ने ${board.length} खिलाड़ियों का leaderboard update किया!`);
+      renderLB(board);
+    } else {
+      throw new Error('empty board');
+    }
+  } catch (e) {
+    setApiStatus('error', '⚠️ API unavailable — local cache से दिखाया जा रहा है');
+    if (lbData.length > 0) renderLB(lbData);
+    else document.getElementById('lbwrap').innerHTML = '<div class="lbst">📋 अभी तक कोई खिलाड़ी नहीं।</div>';
+  }
+}
+
+/* ════════════════════════════════════════
+   RENDER LEADERBOARD
+════════════════════════════════════════ */
+function renderLB(board) {
+  const tot = board.length;
+  document.getElementById('lbcnt').textContent = `(${tot} खिलाड़ी)`;
+  document.getElementById('hp').textContent = tot;
+
+  // Find my rank
+  const myIdx = board.findIndex(e => e.name === myName && e.ts === myEntry.ts);
+  const rank = myIdx !== -1 ? myIdx + 1 : board.findIndex(e => e.name === myName) + 1;
+
+  document.getElementById('mrk').textContent = rank > 0 ? '#' + rank : '#—';
+  document.getElementById('mdt').textContent = `${tot} खिलाड़ियों में से`;
+  document.getElementById('mrc').classList.remove('loading');
+
+  if (!board.length) {
+    document.getElementById('lbwrap').innerHTML = '<div class="lbst">📋 अभी तक कोई खिलाड़ी नहीं।</div>';
+    return;
+  }
+
+  const rows = board.slice(0, 20).map((e, i) => {
+    const rn = i + 1;
+    const rc = rn===1?'r1':rn===2?'r2':rn===3?'r3':'rn';
+    const isMe = e.name === myName;
+    const t = Math.round(e.timeMs / 1000);
+    const tm = Math.floor(t/60), ts = t%60;
+    return `<tr class="${isMe ? 'me' : ''}">
+      <td><span class="rbdg ${rc}">${rn}</span></td>
+      <td><span class="lbn">${e.name}${isMe ? ' 👈' : ''}</span></td>
+      <td><span class="lbsc">${e.marks.toFixed(1)}</span><br><span class="lbpct">${e.pct}%</span></td>
+      <td><span class="lbtm">${String(tm).padStart(2,'0')}:${String(ts).padStart(2,'0')}</span></td>
+    </tr>`;
+  }).join('');
+
+  document.getElementById('lbwrap').innerHTML = `
+    <table class="lbtbl">
+      <thead><tr><th>Rank</th><th>नाम</th><th>अंक / %</th><th>समय</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+    ${board.length > 20 ? `<p style="text-align:center;font-size:.73rem;color:var(--t3);margin-top:9px">Top 20 दिखाए जा रहे हैं (कुल ${board.length})</p>` : ''}`;
+}
+
+function setApiStatus(type, msg) {
+  const el = document.getElementById('apiSt');
+  el.className = 'api-status ' + type;
+  document.getElementById('apiMsg').textContent = msg;
+}
+
+/* ════════════════════════════════════════
+   NAVIGATION
+════════════════════════════════════════ */
+function showSc(id) {
+  document.querySelectorAll('.sc').forEach(s => s.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  window.scrollTo(0, 0);
+}
+function goHome() {
+  if (tInt) clearInterval(tInt);
+  document.getElementById('subb').classList.remove('on');
+  closeMod(); initHome(); showSc('sHome');
+}
+function retake() { startQuiz(); }
+
+/* ════════════════════════════════════════
+   TOAST
+════════════════════════════════════════ */
+let _tt;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('on');
+  clearTimeout(_tt); _tt = setTimeout(() => t.classList.remove('on'), 1400);
+}
+</script>
+</body>
+</html>
